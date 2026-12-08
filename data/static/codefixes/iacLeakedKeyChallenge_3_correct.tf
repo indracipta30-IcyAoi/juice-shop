@@ -247,7 +247,14 @@ resource "aws_security_group" "efs" {
 
 resource "aws_efs_file_system" "juice_shop_data" {
   creation_token = "${var.project_name}-sqlite-data"
-  encrypted      = var.efs_encrypted
+  encrypted      = var.efs_encrypted {
+  type    = bool
+  default = true
+
+  validation {
+    condition = var.efs_encrypted == true
+    error_message = "EFS encryption must be enabled. Do not set efs_encrypted to false."
+  }
 
   performance_mode = "generalPurpose"
   throughput_mode  = "bursting"
