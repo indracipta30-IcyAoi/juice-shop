@@ -247,7 +247,7 @@ resource "aws_security_group" "efs" {
 
 resource "aws_efs_file_system" "juice_shop_data" {
   creation_token = "${var.project_name}-sqlite-data"
-  encrypted      = true
+  encrypted      = var.efs_encrypted
   }
 
   performance_mode = "generalPurpose"
